@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { uploadResume } from "../services/api";
+import { uploadResume } from "../../services/api";
 
 function ResumeUpload({ setAnalysis }) {
 

@@ -1,6 +1,11 @@
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
+from database.db import engine
+from database.db import Base
+from models.user import User
+from models.interview_sessions import InterviewSession
 
+    
 from routes.resume import (
     router as resume_router
 )
@@ -9,7 +14,12 @@ from routes.interview import (
     router as interview_router
 )
 
+from routes.auth import (
+    router as auth_router
+)
+
 app = FastAPI()
+Base.metadata.create_all(bind=engine)
 
 app.add_middleware(
     CORSMiddleware,
@@ -39,8 +49,15 @@ app.include_router(
     tags=["interview"]
 )
 
+app.include_router(
+    auth_router,
+    prefix="/auth",
+    tags=["auth"]
+)
+
 @app.get("/")
 async def home():
     return {
         "message": "AI Interview Coach API is running 🚀"
     }
+    
