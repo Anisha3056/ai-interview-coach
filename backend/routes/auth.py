@@ -8,9 +8,12 @@ from services.auth_service import (
     ALGORITHM, hash_password, verify_password, create_access_token, verify_token
 )
 
-from database.db import SessionLocal
+from database.db import SessionLocal, get_db
 from fastapi import HTTPException
-from fastapi import Header
+from fastapi import Header, Depends
+from models.user import User
+from services.auth_service import verify_token, get_current_user
+
 
 router = APIRouter()
 
@@ -94,33 +97,22 @@ def login_user(
     }
     
 @router.get("/me")
-def get_current_user(
-    authorization: str = Header(None)
-):
+def me(
 
-    if not authorization:
+    current_user: User = Depends(
 
-        return {
-            "message":
-            "Token missing"
-        }
+        get_current_user
 
-    token = authorization.replace(
-        "Bearer ",
-        ""
     )
 
-    email = verify_token(token)
-
-    if not email:
-
-        return {
-            "message":
-            "Invalid token"
-        }
+):
 
     return {
-        "email":
-        email
+
+        "id": current_user.id,
+
+        "name": current_user.name,
+
+        "email": current_user.email
+
     }
-    

@@ -1,5 +1,5 @@
 from sqlalchemy import Column
-from sqlalchemy import Integer
+from sqlalchemy import Float, Integer
 from sqlalchemy import String
 from sqlalchemy import ForeignKey
 from sqlalchemy import DateTime
@@ -28,7 +28,7 @@ class InterviewSession(Base):
 
     interview_type = Column(String)
 
-    score = Column(Integer)
+    score = Column(Float)
 
     created_at = Column(
         DateTime,

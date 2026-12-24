@@ -238,6 +238,26 @@ Topics:
 Avoid extremely difficult competitive
 programming problems.
 
+--------------------------------------------------
+
+IF interview_type = "CS Fundamentals":
+
+Generate a question testing core computer science concepts.
+
+Focus on:
+- Operating Systems (Processes vs. Threads, Concurrency, Deadlocks, Memory Management)
+- Database Management Systems (SQL vs. NoSQL, ACID properties, Indexing, Normalization)
+- Computer Networks (TCP/IP vs. OSI model, HTTP/HTTPS, DNS, Handshakes, Rest APIs)
+- Object-Oriented Programming (Pillars of OOP: Inheritance, Polymorphism, Encapsulation, Abstraction)
+
+The question should focus on practical understanding, scenarios, or core mechanisms rather than pure definitions.
+
+Examples:
+- What is the difference between a process and a thread, and when would you use one over the other?
+- How does a database index speed up queries, and what are the trade-offs involved?
+- Explain what happens behind the scenes when you type a URL into a browser.
+- Can you explain the difference between method overloading and method overriding with a real-world example?
+
 ==================================================
 OUTPUT FORMAT
 ==================================================

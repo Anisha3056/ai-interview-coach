@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from models.interview import (
     QuestionRequest,
@@ -13,7 +13,7 @@ from services.evaluator import (
     evaluate_answer
 )
 
-from database.db import SessionLocal
+from database.db import SessionLocal, get_db
 
 from models.interview_sessions import (
     InterviewSession
@@ -23,11 +23,10 @@ from models.interview_sessions_schema import (
     InterviewSessionRequest
 )
 
-from database.db import SessionLocal
+from sqlalchemy.orm import Session
+from services.auth_service import get_current_user
+from models.user import User
 
-from models.interview_sessions import (
-    InterviewSession
-)
 router = APIRouter()
 
 @router.post("/question")
@@ -58,14 +57,18 @@ async def evaluate(
 
 @router.post("/save")
 def save_interview_session(
-    request: InterviewSessionRequest
-):
 
-    db = SessionLocal()
+    request: InterviewSessionRequest,
+
+    current_user: User = Depends(get_current_user),
+
+    db: Session = Depends(get_db)
+
+):
 
     session = InterviewSession(
 
-        user_id=request.user_id,
+        user_id=current_user.id,
 
         role=request.role,
 
@@ -76,86 +79,110 @@ def save_interview_session(
     )
 
     db.add(session)
-
     db.commit()
-
     db.refresh(session)
 
     return {
-
-        "message":
-        "Interview saved successfully",
-
-        "session_id":
-        session.id
-
+        "message": "Interview saved successfully",
+        "session_id": session.id
     }
     
-@router.get("/history/{user_id}")
+@router.get("/history")
 def get_interview_history(
-    user_id: int
+
+    current_user: User = Depends(get_current_user),
+
+    db: Session = Depends(get_db)
+
 ):
 
-    db = SessionLocal()
-
     interviews = (
-        db.query(
-            InterviewSession
-        )
+
+        db.query(InterviewSession)
+
         .filter(
-            InterviewSession.user_id == user_id
+
+            InterviewSession.user_id == current_user.id
+
         )
+
         .all()
+
     )
 
     return interviews
 
-@router.get("/progress/{user_id}")
+@router.get("/progress")
 def get_progress(
-    user_id: int
+
+    current_user: User = Depends(get_current_user),
+
+    db: Session = Depends(get_db)
+
 ):
 
-    db = SessionLocal()
-
     interviews = (
-        db.query(
-            InterviewSession
-        )
+
+        db.query(InterviewSession)
+
         .filter(
-            InterviewSession.user_id == user_id
+
+            InterviewSession.user_id == current_user.id
+
         )
+
         .all()
+
     )
 
     if not interviews:
 
         return {
-            "message":
-            "No interviews found"
+
+            "total_interviews": 0,
+
+            "average_score": 0,
+
+            "best_score": 0,
+
+            "latest_score": 0
+
         }
 
     scores = [
+
         interview.score
+
         for interview in interviews
+
     ]
 
     return {
 
         "total_interviews":
+
             len(interviews),
 
         "average_score":
+
             round(
+
                 sum(scores)
+
                 /
+
                 len(scores),
+
                 2
+
             ),
 
         "best_score":
+
             max(scores),
 
         "latest_score":
+
             interviews[-1].score
 
     }

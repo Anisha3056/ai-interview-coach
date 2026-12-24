@@ -1,12 +1,10 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class InterviewSessionRequest(BaseModel):
-
-    user_id: int
 
     role: str
 
     interview_type: str
 
-    score: int
+    score: float = Field(ge=0, le=10)
