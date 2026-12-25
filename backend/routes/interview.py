@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends
-
+from sqlalchemy import desc
 from models.interview import (
     QuestionRequest,
     EvaluationRequest
@@ -97,18 +97,13 @@ def get_interview_history(
 ):
 
     interviews = (
-
-        db.query(InterviewSession)
-
-        .filter(
-
-            InterviewSession.user_id == current_user.id
-
-        )
-
-        .all()
-
+    db.query(InterviewSession)
+    .filter(
+        InterviewSession.user_id == current_user.id
     )
+    .order_by(InterviewSession.created_at.asc())
+    .all()
+)
 
     return interviews
 

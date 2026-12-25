@@ -44,7 +44,6 @@ function Dashboard() {
     };
 
     const chartData = [...history]
-        .reverse()
         .map((item, index) => ({
             interview: index + 1,
             role: item.role,

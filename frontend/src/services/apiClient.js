@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "http://127.0.0.1:8000"
+    baseURL: import.meta.env.VITE_API_BASE_URL
 });
 
 // Automatically attach JWT to requests
@@ -22,11 +22,8 @@ API.interceptors.request.use(
 // Handle expired or invalid JWTs
 API.interceptors.response.use(
     (response) => response,
-
     (error) => {
         if (error.response?.status === 401) {
-
-            // Don't redirect for incorrect login credentials
             const isLoginRequest =
                 error.config?.url?.includes("/auth/login");
 
