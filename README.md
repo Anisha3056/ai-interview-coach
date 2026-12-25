@@ -1,40 +1,42 @@
 # 🚀 AI Interview Coach
 
-AI Interview Coach is a full-stack Generative AI application that helps candidates prepare for interviews through personalized resume analysis, role recommendations, AI-generated interview questions, answer evaluation, and learning notes.
+AI Interview Coach is a full-stack Generative AI-powered application designed to help candidates prepare for technical and behavioral interviews through personalized resume analysis, role recommendations, AI-generated questions, answer evaluation, and performance tracking.
 
-The platform analyzes a candidate's resume, identifies suitable career paths, generates tailored interview questions, evaluates responses, and highlights missing concepts for continuous improvement.
+The platform analyzes candidate resumes, identifies suitable career paths, generates context-aware interview questions, evaluates responses, and provides actionable feedback to help users continuously improve their interview readiness.
 
-# LIVE DEMO: 
-https://ai-interview-coach-self.vercel.app/
+🔗 **Live Demo:** https://ai-interview-coach-self.vercel.app/
 
 ---
 
 ## 🎯 Problem Statement
 
-Traditional interview preparation is often generic and does not adapt to a candidate's background, projects, skills, or career goals.
+Traditional interview preparation often relies on generic questions and lacks personalization based on an individual's skills, projects, experience, and career goals.
 
-AI Interview Coach solves this problem by:
+AI Interview Coach addresses this problem by providing:
 
-- Analyzing resumes automatically
-- Recommending suitable roles
-- Generating personalized interview questions
-- Evaluating answers with detailed feedback
-- Tracking learning gaps and improvement areas
+- Automated resume analysis.
+- Personalized job role recommendations.
+- Resume-based interview question generation.
+- AI-powered answer evaluation and feedback.
+- Learning notes highlighting missing concepts.
+- Interview history and performance analytics.
+- Secure user authentication and individual progress tracking.
 
 ---
 
 ## ✨ Features
 
-### 📄 Resume Analysis
+### 📄 1. Resume Analysis
 
-- Upload resume in PDF format
-- Extract candidate information
-- Analyze skills, projects, and technologies
-- Recommend suitable job roles
+- Upload resumes in PDF format.
+- Extract candidate information from uploaded resumes.
+- Identify skills, projects, technologies, experience, and education.
+- Generate candidate summaries.
+- Recommend suitable job roles based on resume content.
 
-### 🎤 Personalized Interview Generation
+### 🎤 2. Personalized Interview Generation
 
-Supports multiple interview types:
+Supports multiple interview formats:
 
 - Project-Based Interviews
 - Technical Interviews
@@ -42,138 +44,197 @@ Supports multiple interview types:
 - System Design Interviews
 - DSA Interviews
 
-Questions are generated based on:
+Questions are dynamically generated based on:
 
-- Resume content
-- Selected role
-- Selected interview type
+- Resume content and candidate background.
+- Selected job role.
+- Selected interview type.
+- Previously generated questions.
 
-### 🚫 Intelligent Question Diversity
+### 🚫 3. Intelligent Question Diversity
 
-The system avoids:
+The question generation workflow considers previously generated questions to reduce repetition and improve interview coverage.
 
-- Repeated questions
-- Repeated interview topics
-- Repeated interview styles
+It aims to avoid:
 
-This ensures broader interview coverage across projects, skills, technologies, and concepts.
+- Repeated questions.
+- Repeated interview topics.
+- Repeated interview styles.
 
-### 🧠 AI-Powered Evaluation
+This encourages broader assessment of a candidate's skills, projects, and technical understanding.
 
-Candidate answers are evaluated on:
+### 🧠 4. AI-Powered Answer Evaluation
 
-- Technical correctness
-- Completeness
-- Communication clarity
-- Conceptual understanding
+Evaluates candidate responses based on:
 
-The system provides:
+- Technical correctness.
+- Completeness.
+- Communication clarity.
+- Conceptual understanding.
 
-- Score (/10)
-- Strengths
-- Missing Points
-- Detailed Feedback
+Provides:
 
-### 📝 Learning Notes
+- Numerical score out of 10.
+- Identified strengths.
+- Missing concepts and important points.
+- Detailed AI-generated feedback.
 
-Candidates can:
+### 📝 5. Learning Notes
 
-- Save interview learnings
-- Auto-add missing concepts
-- Download notes as a text file
-- Build a personalized interview revision guide
+Helps candidates retain and revise important interview concepts.
 
-### 🎨 Modern User Interface
+Users can:
 
-- Dark theme design
-- Responsive layout
-- Interactive role cards
-- Progress-based interview flow
-- Clean interview workspace
+- Save interview learnings.
+- Add missing concepts to their notes.
+- Download notes as text files.
+- Build personalized interview revision material.
+
+### 🔐 6. User Authentication
+
+- User registration and login.
+- JWT-based authentication.
+- Password hashing for secure credential storage.
+- Protected application routes.
+- Authenticated API requests.
+- Automatic handling of invalid or expired authentication tokens.
+
+### 📊 7. Analytics Dashboard
+
+Provides an overview of interview preparation progress.
+
+Includes:
+
+- Total interviews completed.
+- Average interview score.
+- Best performance score.
+- Latest interview score.
+- Visual performance trend using interactive charts.
+- Historical interview records.
+
+### 📚 8. Interview History
+
+- Stores completed interview sessions.
+- Associates interview records with authenticated users.
+- Tracks interview roles, types, and scores.
+- Retrieves individual interview history from PostgreSQL.
+
+### 🎨 9. User Interface
+
+- Modern dark and light themes.
+- Responsive interface.
+- Interactive role selection cards.
+- Structured interview preparation workflow.
+- Dedicated dashboard and practice experience.
 
 ---
 
 ## 🏗️ System Architecture
 
+### Core Interview Workflow
+
 ```text
-                Resume Upload
-                       │
-                       ▼
+             Resume Upload
+                   |
+                   v
               Resume Parser
-                       │
-                       ▼
+                   |
+                   v
              Resume Analyzer
-                       │
-                       ▼
-           Role Recommendation
-                       │
-                       ▼
-        Interview Question Generator
-                       │
-                       ▼
-             Candidate Answer
-                       │
-                       ▼
+                   |
+                   v
+          Role Recommendation
+                   |
+                   v
+       Personalized Question Generator
+                   |
+                   v
+           Candidate Answer
+                   |
+                   v
              Answer Evaluator
-                       │
-                       ▼
-       Strengths + Missing Points
-                       │
-                       ▼
+                   |
+                   v
+        Strengths + Missing Points
+                   |
+                   v
               Learning Notes
+```
+
+### Application Architecture
+
+```text
+                React Frontend
+                      |
+                      v
+                Axios API Client
+                      |
+                      v
+               FastAPI Backend
+                      |
+          +-----------+-----------+
+          |           |           |
+          v           v           v
+      Auth APIs   Resume APIs  Interview APIs
+          |           |           |
+          v           v           v
+       JWT Auth   Gemini API   Gemini API
+                      |
+                      v
+                PostgreSQL
+                      |
+                      v
+                 SQLAlchemy
+                      |
+                      v
+           User & Interview Records
 ```
 
 ---
 
 ## ⚙️ Tech Stack
 
-### Frontend
-
-- React.js
-- Vite
-- Axios
-- CSS
-
-### Backend
-
-- FastAPI
-- Python
-
-### AI Layer
-
-- Google Gemini API
-
-### Deployment
-
-- Vercel (Frontend)
-- Render (Backend)
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript, CSS |
+| API Communication | Axios, REST APIs |
+| Backend | Python, FastAPI |
+| Generative AI | Google Gemini API |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Authentication | JWT, python-jose |
+| Password Security | Passlib, PBKDF2-SHA256 |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-AI-INTERVIEW-COACH
+AI-INTERVIEW-COACH/
 │
-├── backend
-│   ├── database
-│   ├── models
-│   ├── routes
-│   ├── services
-│   └── testing
+├── backend/
+│   ├── database/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── testing/
+│   ├── main.py
+│   └── requirements.txt
 │
-├── frontend
-│   ├── public
-│   ├── src
-│   │   ├── assets
-│   │   ├── components
-│   │   ├── pages
-│   │   └── services
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── services/
+│   ├── package.json
+│   └── vite.config.js
 │
-├── docs
-│
-├── prototype
-│
+├── docs/
+├── prototype/
 └── README.md
 ```
 
@@ -183,43 +244,38 @@ AI-INTERVIEW-COACH
 
 ### Resume Analyzer
 
-Extracts:
+Extracts and analyzes:
 
-- Skills
-- Technologies
-- Projects
-- Experience
-- Education
+- Skills and technologies.
+- Projects.
+- Experience.
+- Education.
 
 Generates:
 
-- Candidate summary
-- Recommended roles
+- Candidate summary.
+- Recommended job roles.
 
 ### Question Generator
 
-Generates personalized questions based on:
+Generates personalized interview questions using:
 
-- Resume content
-- Role selection
-- Interview type
-
-Ensures:
-
-- No repeated questions
-- No repeated topics
-- No repeated interview styles
+- Resume analysis.
+- Selected role.
+- Interview type.
+- Previous question context.
 
 ### Answer Evaluator
 
-Evaluates:
+Evaluates candidate responses and identifies:
 
-- Technical depth
-- Missing concepts
-- Completeness
-- Communication quality
+- Technical strengths.
+- Missing concepts.
+- Answer completeness.
+- Conceptual understanding.
+- Communication quality.
 
-Returns:
+Example evaluation response:
 
 ```json
 {
@@ -232,34 +288,67 @@ Returns:
 
 ---
 
-## 📸 Screenshots
+## 🔐 Authentication & Database Design
 
-### Resume Analysis
+The application uses JWT-based authentication to secure user-specific operations.
 
-![alt text](image.png)
-![alt text](image-1.png)
+**Authentication workflow:**
 
-### Recommended Roles
+1. Users register with their credentials.
+2. Passwords are hashed before database storage.
+3. Users log in using their registered credentials.
+4. The backend generates a JWT access token.
+5. The frontend stores the token and attaches it to authenticated API requests.
+6. Protected backend endpoints validate the token before processing user-specific requests.
 
-![alt text](image-2.png)
+**Database integration:**
 
-### Interview Question Generation
+PostgreSQL is integrated using SQLAlchemy ORM to manage:
 
-![alt text](image-3.png)
-
-### AI Evaluation
-
-![alt text](image-4.png)
-
-### Learning Notes
-
-![alt text](image-5.png)
+- User records.
+- Interview session records.
+- User-specific interview history.
+- Performance scores.
 
 ---
 
-## 🚀 Installation
+## 📊 Analytics & Performance Tracking
 
-### Clone Repository
+The dashboard retrieves interview records associated with the authenticated user and calculates:
+
+- Total completed interviews.
+- Average score.
+- Best score.
+- Latest score.
+
+A performance trend chart visualizes interview scores across completed sessions, helping users monitor their preparation progress.
+
+---
+
+## 🚀 Deployment
+
+The application is deployed using separate frontend and backend hosting services.
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | PostgreSQL |
+
+**Production URLs:**
+
+- Frontend: https://ai-interview-coach-self.vercel.app/
+- Backend: https://ai-interview-coach-ccn5.onrender.com/
+
+The frontend communicates with the deployed FastAPI backend through environment-based API configuration.
+
+CORS middleware is configured to allow requests from the production frontend domain.
+
+---
+
+## 💻 Local Installation
+
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/Anisha3056/ai-interview-coach.git
@@ -267,7 +356,7 @@ git clone https://github.com/Anisha3056/ai-interview-coach.git
 cd ai-interview-coach
 ```
 
-### Backend Setup
+### 2. Backend Setup
 
 ```bash
 cd backend
@@ -277,72 +366,96 @@ python -m venv venv
 venv\Scripts\activate
 
 pip install -r requirements.txt
+```
 
+Create a `.env` file inside the backend directory:
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+DATABASE_URL=YOUR_POSTGRESQL_CONNECTION_STRING
+```
+
+Start the FastAPI server:
+
+```bash
 uvicorn main:app --reload
 ```
 
-Backend runs on:
+Backend runs at:
 
 ```text
 http://localhost:8000
 ```
 
-### Frontend Setup
+API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+### 3. Frontend Setup
+
+Open another terminal:
 
 ```bash
 cd frontend
 
 npm install
+```
 
+Create a `.env` file inside the frontend directory:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Frontend runs on:
+Frontend runs at:
 
 ```text
 http://localhost:5173
 ```
 
----
-
-## 🔑 Environment Variables
-
-Create a `.env` file inside the backend directory.
-
-```env
-GEMINI_API_KEY=YOUR_API_KEY
-```
+**Note:** Configure your PostgreSQL database and ensure the backend environment variables are set before starting the application. Never commit actual API keys, database credentials, or secret tokens to GitHub.
 
 ---
 
-## 📈 Future Improvements
+## 🔮 Future Improvements
 
-- User Authentication
-- Interview History Tracking
-- Performance Dashboard
-- Progress Analytics
-- AI-generated Roadmaps
-- Voice-Based Mock Interviews
-- Video Interview Simulation
-- Interview Difficulty Progression
-- Question Bookmarking
-- Company-Specific Interview Modes
+- Job Description-based skill gap analysis.
+- Personalized AI learning roadmaps.
+- Voice-based mock interviews.
+- Video interview simulation.
+- Adaptive interview difficulty.
+- Semantic question retrieval and deduplication.
+- Company-specific interview preparation.
+- Detailed interview reports and PDF exports.
+- Advanced evaluation benchmarking and analytics.
 
 ---
 
 ## 🎓 Learning Outcomes
 
-This project helped in understanding:
+This project provided practical experience in:
 
-- Full Stack Development
-- FastAPI API Design
-- React State Management
-- Generative AI Integration
-- Prompt Engineering
-- Resume Parsing
-- Interview Evaluation Systems
-- Error Handling
-- Deployment Workflows
+- Full-Stack Application Development.
+- RESTful API Design using FastAPI.
+- React Development and State Management.
+- Generative AI Integration.
+- Prompt Engineering.
+- Resume Parsing and Information Extraction.
+- AI-Based Answer Evaluation.
+- JWT Authentication and Password Security.
+- PostgreSQL Database Integration.
+- SQLAlchemy ORM.
+- Frontend-Backend Integration.
+- Environment Configuration and CORS.
+- Cloud Deployment using Vercel and Render.
 
 ---
 
@@ -350,13 +463,12 @@ This project helped in understanding:
 
 **Anisha Tenali**
 
-B.Tech CSE 
+B.Tech – Computer Science and Engineering
 
-Passionate about Machine Learning, Data Science, NLP, Recommendation Systems, and AI-powered products.
+Interested in Machine Learning, Data Science, NLP, Generative AI, Recommendation Systems, and AI-powered applications.
 
-GitHub:
+**GitHub:** https://github.com/Anisha3056
 
-```text
-https://github.com/Anisha3056
-```
+**Project Repository:** https://github.com/Anisha3056/ai-interview-coach
 
+**Live Application:** https://ai-interview-coach-self.vercel.app/
